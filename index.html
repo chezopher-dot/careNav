@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Search — Care Navigator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-gradient" aria-hidden="true"></div>
+    <div class="noise" aria-hidden="true"></div>
+
+    <header class="top-bar">
+      <nav class="top-nav">
+        <a href="#" class="nav-link">About</a>
+        <a href="#" class="nav-link">Resources</a>
+        <button type="button" class="icon-btn" aria-label="Apps">
+          <span class="grid-icon"></span>
+        </button>
+        <button type="button" class="avatar" aria-label="Account">U</button>
+      </nav>
+    </header>
+
+    <main class="main">
+      <section class="hero" id="hero">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <h1 class="brand-title">
+            <span class="brand-word care">Care</span>
+            <span class="brand-word nav">Navigator</span>
+          </h1>
+          <p class="brand-tagline">UnitedHealthcare-style support reference</p>
+        </div>
+
+        <form class="search-form" id="searchForm" autocomplete="off">
+          <div class="search-shell" id="searchShell">
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+              />
+            </svg>
+            <input
+              type="search"
+              id="searchInput"
+              class="search-input"
+              placeholder="Try: cancel authorization, process claims, quote benefits…"
+              value="how to cancel authorization"
+              spellcheck="false"
+            />
+            <button type="button" class="mic-btn" aria-label="Voice search" tabindex="-1">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 3.21 5.36 6.73 5.85V21c0 .55.45 1 1 1s1-.45 1-1v-3.08c3.52-.49 6.24-3.85 6.73-6.85.1-.6-.39-1.14-1-1.14z"
+                />
+              </svg>
+            </button>
+          </div>
+          <div class="search-actions">
+            <button type="submit" class="btn primary" id="btnSearch">Search</button>
+            <button type="button" class="btn secondary" id="btnLucky">I'm feeling informed</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="results" id="results" hidden aria-live="polite">
+        <div class="results-inner">
+          <p class="results-meta" id="resultsMeta"></p>
+          <article class="card featured" id="resultCard">
+            <header class="card-head">
+              <span class="pill" id="resultPill">Authorization</span>
+              <h2 class="card-title" id="cardTitle">How to cancel authorization</h2>
+              <p class="card-sub" id="cardSub">
+                Practical steps and member-facing language for UnitedHealthcare-related authorization cancellation requests.
+              </p>
+            </header>
+            <div class="card-body">
+              <h3 class="section-label">Quick summary</h3>
+              <p class="lead" id="cardLead"></p>
+              <h3 class="section-label">Talking points you can use</h3>
+              <ul class="talking-points" id="talkingPoints"></ul>
+              <h3 class="section-label">Things to confirm</h3>
+              <ul class="checklist" id="checklist"></ul>
+            </div>
+            <footer class="card-foot">
+              <h3 class="section-label">Related topics</h3>
+              <div class="link-grid" id="relatedLinks"></div>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <div class="topic-sections" aria-label="Deep links">
+        <article id="authorization-policy" class="topic-anchor">
+          <h2>Authorization policy</h2>
+          <p>
+            Plan-specific medical and pharmacy prior authorization requirements change over time. Use your payer portal and
+            internal job aids as the source of truth for what requires auth, retro rules, and cancellation handling.
+          </p>
+          <p class="topic-anchor-link">
+            <a
+              href="https://www.uhcprovider.com/en/resource-library/prior-authorization.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              >UnitedHealthcare prior authorization resources (external)</a
+            >
+          </p>
+        </article>
+        <article id="authorization-spiel" class="topic-anchor">
+          <h2>Authorization spiel</h2>
+          <p>
+            Open with a warm confirmation of the member’s goal, state what you will verify (ID, provider, service), set a
+            time expectation if allowed by policy, then close with the next step and a single clear ask.
+          </p>
+        </article>
+        <article id="authorization-call-handling" class="topic-anchor">
+          <h2>Authorization call handling</h2>
+          <p>
+            Capture authorization ID, document disposition, use hold music sparingly, and escalate when medical urgency
+            or benefit determination exceeds your scope. Always align with your supervisor playbook.
+          </p>
+        </article>
+
+        <article id="claims-processing-policy" class="topic-anchor">
+          <h2>Claims processing policy</h2>
+          <p>
+            Timely filing, clean claim edits, coordination of benefits, and appeals windows vary by product. Use your claims
+            platform, clearinghouse responses, and payer-specific edits as the system of record.
+          </p>
+          <p class="topic-anchor-link">
+            <a href="https://www.uhc.com/member-resources/claims" target="_blank" rel="noopener noreferrer"
+              >UnitedHealthcare claims overview for members (external)</a
+            >
+          </p>
+        </article>
+        <article id="claims-spiel" class="topic-anchor">
+          <h2>Claims intake &amp; spiel</h2>
+          <p>
+            Acknowledge the member’s concern, set expectations on research time, confirm claim identifiers (date of
+            service, provider, billed amount if known), and close with what you will do next and when they should expect
+            follow-up.
+          </p>
+        </article>
+        <article id="claims-call-handling" class="topic-anchor">
+          <h2>Claims call handling</h2>
+          <p>
+            Route out-of-scope financial disputes per procedure, document claim number and line-level disposition, and use
+            warm transfers when another team owns payment integrity or subrogation.
+          </p>
+        </article>
+
+        <article id="benefits-quoting-policy" class="topic-anchor">
+          <h2>Benefits &amp; coverage policy</h2>
+          <p>
+            Benefits quotes must match the member’s active plan, tier, accumulator status, and in-network status. Never
+            guarantee payment until claims adjudicate; quote deductibles, OOP max, and copay or coinsurance as shown in
+            the eligibility and benefits response.
+          </p>
+          <p class="topic-anchor-link">
+            <a
+              href="https://www.uhc.com/health-insurance-help/benefits-coverage"
+              target="_blank"
+              rel="noopener noreferrer"
+              >UnitedHealthcare benefits &amp; coverage help (external)</a
+            >
+          </p>
+        </article>
+        <article id="benefits-spiel" class="topic-anchor">
+          <h2>Benefits quoting spiel</h2>
+          <p>
+            Frame coverage in plain language, read back dollar amounts slowly, separate “what the plan covers” from “what
+            you may still owe after claims process,” and invite the member to review their Summary of Benefits and
+            Coverage.
+          </p>
+        </article>
+        <article id="benefits-call-handling" class="topic-anchor">
+          <h2>Benefits call handling</h2>
+          <p>
+            Screen for Medicare versus commercial rules, confirm whether the question is medical or pharmacy, and
+            escalate when benefit interpretation requires a licensed specialist or clinical review.
+          </p>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-row">
+        <span>Demo reference UI — not an official UnitedHealthcare site.</span>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
